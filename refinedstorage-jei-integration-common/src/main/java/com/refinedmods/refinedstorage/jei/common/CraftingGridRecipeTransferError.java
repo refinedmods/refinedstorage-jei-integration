@@ -1,5 +1,6 @@
 package com.refinedmods.refinedstorage.jei.common;
 
+import com.refinedmods.refinedstorage.common.support.Colors;
 import com.refinedmods.refinedstorage.common.support.tooltip.HelpClientTooltipComponent;
 import com.refinedmods.refinedstorage.common.util.ClientPlatformUtil;
 
@@ -48,7 +49,7 @@ class CraftingGridRecipeTransferError extends AbstractRecipeTransferError {
     public int getButtonHighlightColor() {
         return switch (type) {
             case MISSING -> MISSING_COLOR.getRGB();
-            case MISSING_BUT_ALL_AUTOCRAFTABLE, MISSING_BUT_SOME_AUTOCRAFTABLE -> AUTOCRAFTABLE_COLOR;
+            case MISSING_BUT_ALL_AUTOCRAFTABLE, MISSING_BUT_SOME_AUTOCRAFTABLE -> Colors.gridSlotAutocraftable;
             default -> 0;
         };
     }
@@ -95,7 +96,7 @@ class CraftingGridRecipeTransferError extends AbstractRecipeTransferError {
     private static void drawInputHighlight(final GuiGraphicsExtractor graphics, final TransferInput input) {
         switch (input.type()) {
             case MISSING -> input.view().drawHighlight(graphics, MISSING_COLOR.getRGB());
-            case AUTOCRAFTABLE -> input.view().drawHighlight(graphics, AUTOCRAFTABLE_COLOR);
+            case AUTOCRAFTABLE -> input.view().drawHighlight(graphics, Colors.gridSlotAutocraftable);
         }
     }
 }
