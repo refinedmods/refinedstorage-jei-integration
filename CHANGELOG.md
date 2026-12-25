@@ -7,6 +7,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+-   Support for Refined Storage v3.4.0.
+
 ## [2.0.1] - 2026-05-31
 
 ### Fixed

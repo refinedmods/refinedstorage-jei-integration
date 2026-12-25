@@ -1,5 +1,7 @@
 package com.refinedmods.refinedstorage.jei.common;
 
+import com.refinedmods.refinedstorage.common.support.Colors;
+
 import java.util.List;
 
 import mezz.jei.api.gui.ingredient.IRecipeSlotView;
@@ -33,7 +35,7 @@ class PatternGridRecipeTransferError extends AbstractRecipeTransferError {
 
     @Override
     public int getButtonHighlightColor() {
-        return AUTOCRAFTABLE_COLOR;
+        return Colors.gridSlotAutocraftable;
     }
 
     @Override
@@ -50,7 +52,7 @@ class PatternGridRecipeTransferError extends AbstractRecipeTransferError {
                           final int recipeY) {
         graphics.pose().pushMatrix();
         graphics.pose().translate(recipeX, recipeY);
-        autocraftableSlots.forEach(input -> input.drawHighlight(graphics, AUTOCRAFTABLE_COLOR));
+        autocraftableSlots.forEach(input -> input.drawHighlight(graphics, Colors.gridSlotAutocraftable));
         graphics.pose().popMatrix();
         graphics.tooltip(
             Minecraft.getInstance().font,
