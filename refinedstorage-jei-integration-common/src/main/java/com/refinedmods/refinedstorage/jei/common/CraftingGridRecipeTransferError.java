@@ -2,6 +2,7 @@ package com.refinedmods.refinedstorage.jei.common;
 
 import com.refinedmods.refinedstorage.common.Platform;
 import com.refinedmods.refinedstorage.common.support.tooltip.HelpClientTooltipComponent;
+import com.refinedmods.refinedstorage.common.util.ClientPlatformUtil;
 
 import java.awt.Color;
 import java.util.Collections;
@@ -25,6 +26,9 @@ class CraftingGridRecipeTransferError extends AbstractRecipeTransferError {
     private static final List<ClientTooltipComponent> MISSING_TOOLTIP = List.of(MOVE_ITEMS, MISSING_ITEMS);
     private static final Component CTRL_CLICK_TO_AUTOCRAFT = Component.translatable(
         "gui.%s.transfer.ctrl_click_to_autocraft".formatted(MOD_ID)
+    );
+    private static final Component CMD_CLICK_TO_AUTOCRAFT = Component.translatable(
+        "gui.%s.transfer.cmd_click_to_autocraft".formatted(MOD_ID)
     );
 
     private final List<TransferInput> transferInputs;
@@ -65,6 +69,9 @@ class CraftingGridRecipeTransferError extends AbstractRecipeTransferError {
     }
 
     private List<ClientTooltipComponent> calculateTooltip() {
+        final Component toAutocraftHint = ClientPlatformUtil.isCommand()
+            ? CMD_CLICK_TO_AUTOCRAFT
+            : CTRL_CLICK_TO_AUTOCRAFT;
         return switch (type) {
             case MISSING -> MISSING_TOOLTIP;
             case MISSING_BUT_ALL_AUTOCRAFTABLE -> List.of(
@@ -72,14 +79,14 @@ class CraftingGridRecipeTransferError extends AbstractRecipeTransferError {
                 createAutocraftableHint(
                     Component.translatable("gui.%s.transfer.missing_but_all_autocraftable".formatted(MOD_ID))
                 ),
-                HelpClientTooltipComponent.createAlwaysDisplayed(CTRL_CLICK_TO_AUTOCRAFT)
+                HelpClientTooltipComponent.createAlwaysDisplayed(toAutocraftHint)
             );
             case MISSING_BUT_SOME_AUTOCRAFTABLE -> List.of(
                 MOVE_ITEMS,
                 createAutocraftableHint(
                     Component.translatable("gui.%s.transfer.missing_but_some_autocraftable".formatted(MOD_ID))
                 ),
-                HelpClientTooltipComponent.createAlwaysDisplayed(CTRL_CLICK_TO_AUTOCRAFT)
+                HelpClientTooltipComponent.createAlwaysDisplayed(toAutocraftHint)
             );
             default -> Collections.emptyList();
         };
