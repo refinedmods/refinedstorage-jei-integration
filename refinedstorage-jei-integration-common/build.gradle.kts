@@ -27,10 +27,10 @@ base {
     archivesName.set("refinedstorage-jei-integration-common")
 }
 
-val refinedstorageVersion: String by project
-val refinedstorageQuartzArsenalVersion: String by project
-val jeiVersion: String by project
-val minecraftVersion: String by project
+val refinedstorageVersion = providers.gradleProperty("refinedstorageVersion").get()
+val refinedstorageQuartzArsenalVersion = providers.gradleProperty("refinedstorageQuartzArsenalVersion").get()
+val jeiVersion = providers.gradleProperty("jeiVersion").get()
+val minecraftVersion = providers.gradleProperty("minecraftVersion").get()
 
 dependencies {
     api("com.refinedmods.refinedstorage:refinedstorage-common:${refinedstorageVersion}")
