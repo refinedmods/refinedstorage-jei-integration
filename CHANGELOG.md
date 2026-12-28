@@ -7,6 +7,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-28
+
 ### Added
 
 -   The Crafting Grid, and the Wireless Crafting Grid from Quartz Arsenal, are now shown as crafting stations for crafting recipes.
