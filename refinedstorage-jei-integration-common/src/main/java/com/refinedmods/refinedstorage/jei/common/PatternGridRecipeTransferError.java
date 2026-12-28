@@ -1,6 +1,7 @@
 package com.refinedmods.refinedstorage.jei.common;
 
 import com.refinedmods.refinedstorage.common.Platform;
+import com.refinedmods.refinedstorage.common.support.Colors;
 
 import java.util.List;
 
@@ -34,7 +35,7 @@ class PatternGridRecipeTransferError extends AbstractRecipeTransferError {
 
     @Override
     public int getButtonHighlightColor() {
-        return AUTOCRAFTABLE_COLOR;
+        return Colors.gridSlotAutocraftable;
     }
 
     @Override
@@ -52,7 +53,7 @@ class PatternGridRecipeTransferError extends AbstractRecipeTransferError {
         final PoseStack poseStack = graphics.pose();
         poseStack.pushPose();
         poseStack.translate(recipeX, recipeY, 0);
-        autocraftableSlots.forEach(input -> input.drawHighlight(graphics, AUTOCRAFTABLE_COLOR));
+        autocraftableSlots.forEach(input -> input.drawHighlight(graphics, Colors.gridSlotAutocraftable));
         poseStack.popPose();
         Platform.INSTANCE.renderTooltip(
             graphics,

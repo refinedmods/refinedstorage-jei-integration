@@ -16,6 +16,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 -   Support for Refined Storage v2.0.14.
 -   Crash when hovering over a resource in a Grid when EMI and JEI are installed together. When EMI is present, the EMI integration now takes precedence.
 -   On macOS, CMD + click is now used instead of CTRL + click to autocraft missing items from a recipe.
+-   The autocraftable highlight and tooltip colors in JEI now use the Refined Storage GUI colors, so resource packs can change them.
 
 ## [1.0.0] - 2025-03-28
 
