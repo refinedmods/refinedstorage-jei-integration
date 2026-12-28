@@ -1,5 +1,6 @@
 package com.refinedmods.refinedstorage.jei.common;
 
+import com.refinedmods.refinedstorage.common.content.Blocks;
 import com.refinedmods.refinedstorage.common.content.Items;
 import com.refinedmods.refinedstorage.common.grid.CraftingGridContainerMenu;
 import com.refinedmods.refinedstorage.common.grid.screen.AbstractGridScreen;
@@ -14,6 +15,7 @@ import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IIngredientAliasRegistration;
+import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
 import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.resources.ResourceLocation;
@@ -42,7 +44,18 @@ public class RefinedStorageModPlugin implements IModPlugin {
     }
 
     @Override
+    public void registerRecipeCatalysts(final IRecipeCatalystRegistration registration) {
+        registration.addRecipeCatalyst(Blocks.INSTANCE.getCraftingGrid().getDefault(), RecipeTypes.CRAFTING);
+        if (QuartzArsenalIntegration.isLoaded()) {
+            QuartzArsenalIntegration.load(registration);
+        }
+    }
+
+    @Override
     public void registerRecipeTransferHandlers(final IRecipeTransferRegistration registration) {
+        if (EmiIntegration.isLoaded()) {
+            return;
+        }
         registration.addRecipeTransferHandler(new CraftingGridRecipeTransferHandler<>(
             CraftingGridContainerMenu.class
         ), RecipeTypes.CRAFTING);
@@ -73,6 +86,9 @@ public class RefinedStorageModPlugin implements IModPlugin {
 
     @Override
     public void registerGuiHandlers(final IGuiHandlerRegistration registration) {
+        if (EmiIntegration.isLoaded()) {
+            return;
+        }
         registration.addGenericGuiContainerHandler(
             AbstractBaseScreen.class,
             new ResourceGuiContainerHandler(registration.getJeiHelpers().getIngredientManager())

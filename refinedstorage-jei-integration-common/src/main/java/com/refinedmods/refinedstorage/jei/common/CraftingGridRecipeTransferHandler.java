@@ -8,6 +8,7 @@ import com.refinedmods.refinedstorage.common.api.RefinedStorageClientApi;
 import com.refinedmods.refinedstorage.common.api.grid.view.GridResource;
 import com.refinedmods.refinedstorage.common.grid.AbstractCraftingGridContainerMenu;
 import com.refinedmods.refinedstorage.common.support.resource.ItemResource;
+import com.refinedmods.refinedstorage.common.util.ClientPlatformUtil;
 
 import java.util.List;
 import java.util.Optional;
@@ -68,7 +69,7 @@ class CraftingGridRecipeTransferHandler<T extends AbstractCraftingGridContainerM
         final List<TransferInput> transferInputs = getTransferInputs(repository, recipeSlots, available);
         final TransferType type = getTransferType(transferInputs);
         if (doTransfer) {
-            if (type.canOpenAutocraftingPreview() && Screen.hasControlDown()) {
+            if (type.canOpenAutocraftingPreview() && ClientPlatformUtil.isCommandOrControlDown()) {
                 openAutocraftingPreview(transferInputs);
                 return RecipeTransferErrorInternal.INSTANCE;
             } else {
