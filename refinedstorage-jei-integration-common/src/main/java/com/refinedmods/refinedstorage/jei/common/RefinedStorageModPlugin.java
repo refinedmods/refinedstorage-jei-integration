@@ -1,5 +1,6 @@
 package com.refinedmods.refinedstorage.jei.common;
 
+import com.refinedmods.refinedstorage.common.content.Blocks;
 import com.refinedmods.refinedstorage.common.content.Items;
 import com.refinedmods.refinedstorage.common.grid.CraftingGridContainerMenu;
 import com.refinedmods.refinedstorage.common.grid.screen.AbstractGridScreen;
@@ -14,6 +15,7 @@ import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IIngredientAliasRegistration;
+import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
 import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.resources.ResourceLocation;
@@ -39,6 +41,14 @@ public class RefinedStorageModPlugin implements IModPlugin {
             .map(Supplier::get)
             .map(Item::getDefaultInstance)
             .toList(), "alias.%s.refinedstorage1_disk_manipulator".formatted(MOD_ID));
+    }
+
+    @Override
+    public void registerRecipeCatalysts(final IRecipeCatalystRegistration registration) {
+        registration.addRecipeCatalyst(Blocks.INSTANCE.getCraftingGrid().getDefault(), RecipeTypes.CRAFTING);
+        if (QuartzArsenalIntegration.isLoaded()) {
+            QuartzArsenalIntegration.load(registration);
+        }
     }
 
     @Override

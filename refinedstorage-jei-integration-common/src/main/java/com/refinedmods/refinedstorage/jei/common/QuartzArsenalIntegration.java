@@ -1,8 +1,10 @@
 package com.refinedmods.refinedstorage.jei.common;
 
+import com.refinedmods.refinedstorage.quartzarsenal.common.Items;
 import com.refinedmods.refinedstorage.quartzarsenal.common.wirelesscraftinggrid.WirelessCraftingGridContainerMenu;
 
 import mezz.jei.api.constants.RecipeTypes;
+import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeTransferRegistration;
 
 public final class QuartzArsenalIntegration {
@@ -25,5 +27,9 @@ public final class QuartzArsenalIntegration {
         registration.addRecipeTransferHandler(new CraftingGridRecipeTransferHandler<>(
             WirelessCraftingGridContainerMenu.class
         ), RecipeTypes.CRAFTING);
+    }
+
+    public static void load(final IRecipeCatalystRegistration registration) {
+        registration.addRecipeCatalyst(Items.INSTANCE.getWirelessCraftingGrid(), RecipeTypes.CRAFTING);
     }
 }
