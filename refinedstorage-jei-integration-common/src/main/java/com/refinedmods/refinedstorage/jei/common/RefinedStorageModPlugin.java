@@ -53,6 +53,9 @@ public class RefinedStorageModPlugin implements IModPlugin {
 
     @Override
     public void registerRecipeTransferHandlers(final IRecipeTransferRegistration registration) {
+        if (EmiIntegration.isLoaded()) {
+            return;
+        }
         registration.addRecipeTransferHandler(new CraftingGridRecipeTransferHandler<>(
             CraftingGridContainerMenu.class
         ), RecipeTypes.CRAFTING);
@@ -83,6 +86,9 @@ public class RefinedStorageModPlugin implements IModPlugin {
 
     @Override
     public void registerGuiHandlers(final IGuiHandlerRegistration registration) {
+        if (EmiIntegration.isLoaded()) {
+            return;
+        }
         registration.addGenericGuiContainerHandler(
             AbstractBaseScreen.class,
             new ResourceGuiContainerHandler(registration.getJeiHelpers().getIngredientManager())

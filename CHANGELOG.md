@@ -11,6 +11,10 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - The Crafting Grid, and the Wireless Crafting Grid from Quartz Arsenal, are now shown as crafting stations for crafting recipes.
 
+### Fixed
+
+- Crash when hovering over a resource in a Grid when EMI and JEI are installed together. When EMI is present, the EMI integration now takes precedence.
+
 ## [2.0.2] - 2026-12-25
 
 ### Fixed

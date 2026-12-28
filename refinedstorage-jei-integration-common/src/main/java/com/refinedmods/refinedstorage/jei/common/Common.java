@@ -23,6 +23,9 @@ public final class Common {
     }
 
     public static void init(final RefinedStorageApi api) {
+        if (EmiIntegration.isLoaded()) {
+            return;
+        }
         api.addIngredientConverter(new JeiRecipeModIngredientConverter());
         api.getGridSynchronizerRegistry().register(
             Identifier.fromNamespaceAndPath(Common.MOD_ID, "jei"),
