@@ -39,6 +39,19 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - Autocraft from JEI tooltip being wrong on macOS.
 
+## [1.1.0] - 2026-12-28
+
+### Added
+
+- The Crafting Grid, and the Wireless Crafting Grid from Quartz Arsenal, are now shown as crafting stations for crafting recipes.
+
+### Fixed
+
+- Support for Refined Storage v2.0.14.
+- Crash when hovering over a resource in a Grid when EMI and JEI are installed together. When EMI is present, the EMI integration now takes precedence.
+- On macOS, CMD + click is now used instead of CTRL + click to autocraft missing items from a recipe.
+- The autocraftable highlight and tooltip colors in JEI now use the Refined Storage GUI colors, so resource packs can change them.
+
 ## [1.0.0] - 2025-03-28
 
 ### Fixed
@@ -128,6 +141,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 [2.0.2]: https://github.com/refinedmods/refinedstorage-jei-integration/compare/v2.0.1...v2.0.2
 [2.0.1]: https://github.com/refinedmods/refinedstorage-jei-integration/compare/v2.0.0...v2.0.1
 [2.0.0]: https://github.com/refinedmods/refinedstorage-jei-integration/compare/v1.0.0...v2.0.0
+[1.1.0]: https://github.com/refinedmods/refinedstorage-jei-integration/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/refinedmods/refinedstorage-jei-integration/compare/v0.7.0...v1.0.0
 [0.7.0]: https://github.com/refinedmods/refinedstorage-jei-integration/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/refinedmods/refinedstorage-jei-integration/compare/v0.5.0...v0.6.0
