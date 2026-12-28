@@ -118,11 +118,6 @@ and ensure that the project can evolve over time.
 To avoid brittle tests, tests need to validate behavior. A test cannot rely on the internal code structure, so most
 mocking should be avoided.
 
-### Test coverage
-
-Our [SonarQube quality gate](https://sonarcloud.io/organizations/refinedmods/quality_gates/show/9) requires a minimum
-test coverage percentage of 80%.
-
 ### Mutation testing
 
 We also use [Pitest](https://pitest.org/) mutation testing.
@@ -187,11 +182,6 @@ The build workflow takes care of the following:
 
 - Running a Gradle build, running our tests in the process and generating an aggregated code coverage report for the API
   modules.
-- Analyzing the code on SonarQube.
-  > Because of
-  > [limitations with SonarQube](https://portal.productboard.com/sonarsource/1-sonarcloud/c/50-sonarcloud-analyzes-external-pull-request),
-  > pull requests originating from a fork aren't analyzed on SonarQube.
-
 - Code style validation with Checkstyle.
 - Mutation and line coverage test with Pitest.
 - Uploading the artifacts on the action.

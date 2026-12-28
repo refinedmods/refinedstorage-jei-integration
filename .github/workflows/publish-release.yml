@@ -12,6 +12,7 @@ jobs:
     with:
       project-name: 'Refined Storage - JEI Integration'
       mutation-testing: false
+      sonarqube: false
       javadoc: false
       curseforge: true
       modrinth: true

@@ -11,4 +11,5 @@ jobs:
     uses: refinedmods/refinedarchitect/.github/workflows/build.yml@v1.8.2
     with:
       mutation-testing: false
+      sonarqube: false
     secrets: inherit
