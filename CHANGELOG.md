@@ -7,6 +7,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [2.2.0] - 2027-01-01
+
 ### Added
 
 - Recipe transfer support for the Wireless Pattern Grid from Quartz Arsenal.
@@ -144,7 +146,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - Recipe transfer integration for the Crafting Grid.
 - Grid / JEI search box synchronization options.
 
-[unreleased]: https://github.com/refinedmods/refinedstorage-jei-integration/compare/v2.1.0...HEAD
+[unreleased]: https://github.com/refinedmods/refinedstorage-jei-integration/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/refinedmods/refinedstorage-jei-integration/compare/v2.1.0...v2.2.0
 [2.1.0]: https://github.com/refinedmods/refinedstorage-jei-integration/compare/v2.0.2...v2.1.0
 [2.0.2]: https://github.com/refinedmods/refinedstorage-jei-integration/compare/v2.0.1...v2.0.2
 [2.0.1]: https://github.com/refinedmods/refinedstorage-jei-integration/compare/v2.0.0...v2.0.1
