@@ -1,8 +1,7 @@
 package com.refinedmods.refinedstorage.jei.common;
 
 import com.refinedmods.refinedstorage.api.resource.ResourceAmount;
-import com.refinedmods.refinedstorage.common.autocrafting.patterngrid.PatternGridContainerMenu;
-import com.refinedmods.refinedstorage.common.content.Menus;
+import com.refinedmods.refinedstorage.common.autocrafting.patterngrid.AbstractPatternGridContainerMenu;
 
 import java.util.List;
 import java.util.Optional;
@@ -15,21 +14,28 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
 import org.jspecify.annotations.Nullable;
 
-class PatternGridProcessingRecipeTransferHandler implements IUniversalRecipeTransferHandler<PatternGridContainerMenu> {
-    @Override
-    public Class<? extends PatternGridContainerMenu> getContainerClass() {
-        return PatternGridContainerMenu.class;
+class PatternGridProcessingRecipeTransferHandler<T extends AbstractPatternGridContainerMenu>
+    implements IUniversalRecipeTransferHandler<T> {
+    private final Class<T> clazz;
+
+    PatternGridProcessingRecipeTransferHandler(final Class<T> clazz) {
+        this.clazz = clazz;
     }
 
     @Override
-    public Optional<MenuType<PatternGridContainerMenu>> getMenuType() {
-        return Optional.of(Menus.INSTANCE.getPatternGrid());
+    public Class<T> getContainerClass() {
+        return clazz;
+    }
+
+    @Override
+    public Optional<MenuType<T>> getMenuType() {
+        return Optional.empty();
     }
 
     @Override
     @Nullable
     public IRecipeTransferError transferRecipe(
-        final PatternGridContainerMenu container,
+        final T container,
         final Object recipe,
         final IRecipeSlotsView recipeSlots,
         final Player player,

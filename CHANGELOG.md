@@ -7,6 +7,14 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Recipe transfer support for the Wireless Pattern Grid from Quartz Arsenal.
+
+### Changed
+
+- Support for Refined Storage v3.7.0 and Refined Storage - Quartz Arsenal v2.1.0.
+
 ## [2.1.0] - 2026-12-28
 
 ### Added

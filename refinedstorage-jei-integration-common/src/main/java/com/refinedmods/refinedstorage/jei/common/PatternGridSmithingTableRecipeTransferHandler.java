@@ -1,11 +1,9 @@
 package com.refinedmods.refinedstorage.jei.common;
 
-import com.refinedmods.refinedstorage.common.autocrafting.patterngrid.PatternGridContainerMenu;
-import com.refinedmods.refinedstorage.common.content.Menus;
+import com.refinedmods.refinedstorage.common.autocrafting.patterngrid.AbstractPatternGridContainerMenu;
 import com.refinedmods.refinedstorage.common.support.resource.ItemResource;
 
 import java.util.List;
-import java.util.Optional;
 
 import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
@@ -13,21 +11,14 @@ import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.transfer.IRecipeTransferError;
 import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.SmithingRecipe;
 import org.jspecify.annotations.Nullable;
 
-class PatternGridSmithingTableRecipeTransferHandler
-    extends AbstractPatternGridRecipeTransferHandler<RecipeHolder<SmithingRecipe>> {
-    @Override
-    public Class<? extends PatternGridContainerMenu> getContainerClass() {
-        return PatternGridContainerMenu.class;
-    }
-
-    @Override
-    public Optional<MenuType<PatternGridContainerMenu>> getMenuType() {
-        return Optional.of(Menus.INSTANCE.getPatternGrid());
+class PatternGridSmithingTableRecipeTransferHandler<T extends AbstractPatternGridContainerMenu>
+    extends AbstractPatternGridRecipeTransferHandler<T, RecipeHolder<SmithingRecipe>> {
+    PatternGridSmithingTableRecipeTransferHandler(final Class<T> clazz) {
+        super(clazz);
     }
 
     @Override
@@ -37,7 +28,7 @@ class PatternGridSmithingTableRecipeTransferHandler
 
     @Override
     @Nullable
-    public IRecipeTransferError transferRecipe(final PatternGridContainerMenu containerMenu,
+    public IRecipeTransferError transferRecipe(final T containerMenu,
                                                final RecipeHolder<SmithingRecipe> recipe,
                                                final IRecipeSlotsView recipeSlots,
                                                final Player player,

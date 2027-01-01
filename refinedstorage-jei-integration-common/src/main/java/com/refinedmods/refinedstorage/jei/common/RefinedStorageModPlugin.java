@@ -1,5 +1,7 @@
 package com.refinedmods.refinedstorage.jei.common;
 
+import com.refinedmods.refinedstorage.common.autocrafting.patterngrid.AbstractPatternGridContainerMenu;
+import com.refinedmods.refinedstorage.common.autocrafting.patterngrid.PatternGridContainerMenu;
 import com.refinedmods.refinedstorage.common.content.Blocks;
 import com.refinedmods.refinedstorage.common.content.Items;
 import com.refinedmods.refinedstorage.common.grid.CraftingGridContainerMenu;
@@ -46,8 +48,8 @@ public class RefinedStorageModPlugin implements IModPlugin {
     @Override
     public void registerRecipeCatalysts(final IRecipeCatalystRegistration registration) {
         registration.addCraftingStation(RecipeTypes.CRAFTING, Blocks.INSTANCE.getCraftingGrid().getDefault());
-        if (QuartzArsenalIntegration.isLoaded()) {
-            QuartzArsenalIntegration.load(registration);
+        if (QuartzArsenalIntegration.isWirelessCraftingGridLoaded()) {
+            QuartzArsenalIntegration.loadWirelessCraftingGrid(registration);
         }
     }
 
@@ -59,19 +61,32 @@ public class RefinedStorageModPlugin implements IModPlugin {
         registration.addRecipeTransferHandler(new CraftingGridRecipeTransferHandler<>(
             CraftingGridContainerMenu.class
         ), RecipeTypes.CRAFTING);
-        if (QuartzArsenalIntegration.isLoaded()) {
-            QuartzArsenalIntegration.load(registration);
+        if (QuartzArsenalIntegration.isWirelessCraftingGridLoaded()) {
+            QuartzArsenalIntegration.loadWirelessCraftingGrid(registration);
         }
-        registration.addRecipeTransferHandler(new PatternGridCraftingRecipeTransferHandler(), RecipeTypes.CRAFTING);
+        registerPatternGridRecipeTransferHandlers(registration, PatternGridContainerMenu.class);
+        if (QuartzArsenalIntegration.isWirelessPatternGridLoaded()) {
+            QuartzArsenalIntegration.loadWirelessPatternGrid(registration);
+        }
+    }
+
+    static <T extends AbstractPatternGridContainerMenu> void registerPatternGridRecipeTransferHandlers(
+        final IRecipeTransferRegistration registration,
+        final Class<T> clazz
+    ) {
         registration.addRecipeTransferHandler(
-            new PatternGridStonecutterRecipeTransferHandler(),
+            new PatternGridCraftingRecipeTransferHandler<>(clazz),
+            RecipeTypes.CRAFTING
+        );
+        registration.addRecipeTransferHandler(
+            new PatternGridStonecutterRecipeTransferHandler<>(clazz),
             RecipeTypes.STONECUTTING
         );
         registration.addRecipeTransferHandler(
-            new PatternGridSmithingTableRecipeTransferHandler(),
+            new PatternGridSmithingTableRecipeTransferHandler<>(clazz),
             RecipeTypes.SMITHING
         );
-        registration.addUniversalRecipeTransferHandler(new PatternGridProcessingRecipeTransferHandler());
+        registration.addUniversalRecipeTransferHandler(new PatternGridProcessingRecipeTransferHandler<>(clazz));
     }
 
     @Override
