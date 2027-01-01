@@ -11,6 +11,7 @@ jobs:
     secrets: inherit
     with:
       project-name: 'Refined Storage - JEI Integration'
+      website-slug: 'refined-storage-jei-integration'
       mutation-testing: false
       sonarqube: false
       curseforge: true
